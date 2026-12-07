@@ -14,6 +14,8 @@ from Camera import Camera
 from Seller_info import Seller
 from Purchase_info import PurchaseInfo
 
+from secrets import AUTH_KEY, API_KEY, DOMAIN
+
 def setUpTestDeliveryOrders ():
     seller1 = Seller(796353209, "falafelyuen", "Felix Yuen", "462153", "153B Bedok South Road ","#11-402", "+6594685756")
     cam1 = Camera("Sony", "Cybershot DSC-WX1", "yes", "", "16.1", 169, seller1)
@@ -28,10 +30,10 @@ def setUpTestDeliveryOrders ():
  MANAGE_ORDER_DELIVERY_CHOOSECOURIER, MANAGEORDER_DELIVERY_REQUEST_CONFIRMATION, MANAGEORDER_DELIVERY_MAKEORDER) = range(6)
 
 #demo authentication key being used
-auth_key = "n7PFeTZjRT"
-api_key = "EP-GEsNV2OmJ"
+auth_key = AUTH_KEY
+api_key = API_KEY
 #demo website being used
-domain = 'http://demo.connect.easyparcel.sg/?ac='
+domain = DOMAIN
 
 #listOfUnpaidOrders is the list of orders that has been pending payment verification.
 #It is dependent on the sellers to confirm if the buyer has paid the payment, on their end through their bank accounts.

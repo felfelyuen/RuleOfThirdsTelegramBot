@@ -19,3 +19,6 @@ src/serviceAccountKey.json
 node_modules
 src/__pycache__
 .idea/inspectionProfiles/Project_Default.xml
+
+# SECRETS.PY
+src/secrets.py
