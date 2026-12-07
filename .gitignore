@@ -16,3 +16,6 @@
 package.json
 package-lock.json
 src/serviceAccountKey.json
+node_modules
+src/__pycache__
+.idea/inspectionProfiles/Project_Default.xml

@@ -22,7 +22,9 @@ customerPurchaseInfos = HashMap()
 
 og_message_id = ""
 
-CUSTOMER_CHECKOUT_TIMING = 60 * 8
+#8 MINUTES
+CUSTOMER_CHECKOUT_MINUTES_LIMIT = 8
+CUSTOMER_CHECKOUT_TIMING = 60 * CUSTOMER_CHECKOUT_MINUTES_LIMIT
 
 LISTING_START, LISTING_CHOOSE_CAMERA, LISTING_AFTERCHOSEN, LISTING_BUYING_ADDON, LISTING_BUYING_CONFIRMATION, LISTING_BUYING_ADDEDTOCART = range(6)
 
@@ -150,8 +152,7 @@ async def listings_Buying_ChooseCharm (update: Update, context: ContextTypes.DEF
     if userCartIndex != "NO_ITEM_FOUND":
         #cart is found and is non-empty. terminate buying procedure:
         logging.info("non-empty cart found, terminating buying procedure")
-        await context.bot.send_message(chat_id=telegramID,
-                                       text="There are still items in the cart, please buy cameras separately.\nFor group orders, please contact the sellers directly. Seller of this camera is @" + indexCamera.seller.username)
+        await query.edit_message_text(text="There are still items in the cart, please buy cameras separately.\nFor group orders, please contact the sellers directly. Seller of this camera is @" + indexCamera.seller.username)
         global og_message_id
         og_message_id = ""
         return ConversationHandler.END
@@ -163,8 +164,7 @@ async def listings_Buying_ChooseCharm (update: Update, context: ContextTypes.DEF
     if indexCamera.queue[0] != telegramID:
         #another user is currently purchasing, cannot proceed
         logging.info("another user is purchasing, cannot proceed")
-        await context.bot.send_message(chat_id=telegramID,
-                                       text="Unfortunately, another user is currently purchasing this same product too. We will notify you if they are bumped off the queue. Thank you!")
+        await query.edit_message_text(text="Unfortunately, another user is currently purchasing this same product too. We will notify you if they are bumped off the queue. Thank you!")
         return ConversationHandler.END
 
     #start timer
@@ -187,7 +187,7 @@ async def listings_Buying_ChooseCharm (update: Update, context: ContextTypes.DEF
                        InlineKeyboardButton('Go Back', callback_data="back " + cameraIndex)]]
     await query.edit_message_text(
         text="Thank you for your interest!\n"
-             "Please checkout within 5 minutes or you will be bumped off the queue.\n" 
+             "Please checkout within " + str(CUSTOMER_CHECKOUT_MINUTES_LIMIT) +  " minutes or you will be bumped off the queue.\n" 
              "Please fill in the following!\n" 
              "Wrist strap variation?\n "
              "Use /cancel at any time to stop the procedure"
